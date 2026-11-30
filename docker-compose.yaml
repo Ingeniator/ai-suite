@@ -199,6 +199,9 @@ services:
         condition: service_healthy
     environment:
       LLOGR_S3_ENDPOINT: http://minio:9000
+      # yallmp sends traces for all groups under one key; llogr stores each
+      # span under its metadata.group_id (must match LLM_TRACING_PUBLIC_KEY).
+      LLOGR_TRUSTED_INGESTERS: "lf-pk-ai-suite"
       PYTHONUNBUFFERED: "1"
     volumes:
       - ./llogr/config.gateway.yaml:/app/config.yaml:ro
